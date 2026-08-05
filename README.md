@@ -1,6 +1,10 @@
 # Dream Summer School 💭
 
+[![Bahasa Indonesia](https://img.shields.io/badge/🇮🇩-README.id.md-red)](README.id.md)
+
 This repo is a map of our ✨dream summer school✨ and everything in it.
+
+> 🇮🇩 **Versi Bahasa Indonesia:** [README.id.md](README.id.md)
 
 Our school has a [backyard](backyard/README.md), a [rooftop](rooftop/README.md), a [library](library/README.md), an [observatory](observatory/README.md), and some [pets](PETS.md) to keep us company.
 
@@ -33,3 +37,8 @@ A few conventions to keep the map readable:
 
 Steps 1 and 7 can also be done from the terminal with the [GitHub CLI](https://cli.github.com):
 `gh repo fork --clone` to start, and `gh pr create` to finish.
+
+## Also check out
+
+- 🇮🇩 [README Bahasa Indonesia](README.id.md) — versi Indonesia lengkap
+- 🧠 [Meme Hall of Fame](backyard/meme-hall.html) — termasuk Tung Tung Tung Sahur 🥁
