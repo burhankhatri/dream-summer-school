@@ -4,6 +4,7 @@
 
 ![Louwe the unicorn](images/louwe.jpg)
 - 🦁 **Simba the lion** — our tiny, mighty mascot
+- 🐱 **Kitler the cat** — distinguished gentleman with a magnificent mustache
 
 ![Simba the lion](images/simba.jpg)
 
