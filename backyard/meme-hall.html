@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Dream Summer School — Meme Hall of Fame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Impact&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-pink: #ff006e;
+      --neon-cyan: #00f5ff;
+      --neon-yellow: #ffbe0b;
+      --meme-black: #0a0a0a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Comic Neue", cursive;
+      background: var(--meme-black);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255, 0, 110, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255, 190, 11, 0.2), transparent 50%),
+        linear-gradient(135deg, #1a0033 0%, #0a0a0a 50%, #001a1a 100%);
+      border-bottom: 4px solid var(--neon-cyan);
+    }
+
+    .hero h1 {
+      font-family: Impact, Haettenschweiler, sans-serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow:
+        3px 3px 0 var(--neon-pink),
+        6px 6px 0 var(--neon-cyan),
+        9px 9px 0 var(--neon-yellow);
+      animation: wobble 2s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-1deg) scale(1); }
+      50% { transform: rotate(1deg) scale(1.02); }
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      color: var(--neon-yellow);
+    }
+
+    .meme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .meme-card {
+      background: #111;
+      border: 3px solid var(--neon-pink);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .meme-card:hover {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+    }
+
+    .meme-card.featured {
+      grid-column: 1 / -1;
+      border-color: var(--neon-yellow);
+      box-shadow: 0 0 40px rgba(255, 190, 11, 0.4);
+    }
+
+    .meme-template {
+      position: relative;
+      background: #000;
+    }
+
+    .meme-template .top-text,
+    .meme-template .bottom-text {
+      font-family: Impact, Haettenschweiler, sans-serif;
+      text-align: center;
+      text-transform: uppercase;
+      padding: 0.75rem 1rem;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      letter-spacing: 0.03em;
+      text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+    }
+
+    .meme-template .top-text {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+
+    .meme-template .bottom-text {
+      color: #fff;
+      background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+
+    .gif-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 75%;
+      background: #1a1a1a;
+    }
+
+    .gif-wrap iframe,
+    .gif-wrap img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .featured .gif-wrap {
+      padding-bottom: 45%;
+      max-height: 500px;
+    }
+
+    .meme-label {
+      padding: 0.75rem 1rem;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+      font-family: Impact, sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .drake-template {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .drake-template .panel {
+      padding: 1rem;
+      text-align: center;
+      font-family: Impact, sans-serif;
+      font-size: 1rem;
+    }
+
+    .drake-template .reject {
+      background: #330011;
+      color: #ff4444;
+    }
+
+    .drake-template .approve {
+      background: #003311;
+      color: #44ff88;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 1.1rem;
+      color: var(--neon-cyan);
+      border-top: 2px dashed var(--neon-pink);
+    }
+
+    .marquee {
+      overflow: hidden;
+      background: var(--neon-pink);
+      color: #000;
+      font-family: Impact, sans-serif;
+      font-size: 1.2rem;
+      padding: 0.5rem 0;
+      white-space: nowrap;
+    }
+
+    .marquee span {
+      display: inline-block;
+      animation: scroll 20s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="marquee">
+    <span>
+      🥁 TUNG TUNG TUNG SAHUR 🥁 &nbsp;•&nbsp; BRAIN ROT APPROVED &nbsp;•&nbsp; NO CAP FR FR &nbsp;•&nbsp; SIGMA GRINDSET ACTIVATED &nbsp;•&nbsp; ONLY IN OHIO &nbsp;•&nbsp; SKIBIDI RIZZ DETECTED &nbsp;•&nbsp;
+      🥁 TUNG TUNG TUNG SAHUR 🥁 &nbsp;•&nbsp; BRAIN ROT APPROVED &nbsp;•&nbsp; NO CAP FR FR &nbsp;•&nbsp; SIGMA GRINDSET ACTIVATED &nbsp;•&nbsp; ONLY IN OHIO &nbsp;•&nbsp; SKIBIDI RIZZ DETECTED &nbsp;•&nbsp;
+    </span>
+  </div>
+
+  <header class="hero">
+    <h1>Meme Hall of Fame</h1>
+    <p>🏫 Dream Summer School Backyard Edition — certified unhinged</p>
+  </header>
+
+  <main class="meme-grid">
+
+    <!-- TUNG TUNG TUNG SAHUR — FEATURED -->
+    <article class="meme-card featured">
+      <div class="meme-label">👑 Hall of Fame Inductee: Tung Tung Tung Sahur</div>
+      <div class="meme-template">
+        <div class="top-text">When the sahur drum hits at 3 AM</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/i9JcC0gxBqTlYC7cgA" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">TUNG TUNG TUNG SAHUR 🥁</div>
+      </div>
+    </article>
+
+    <!-- Drake Template -->
+    <article class="meme-card">
+      <div class="meme-label">Drake Template</div>
+      <div class="drake-template">
+        <div class="panel reject">❌ Regular summer school</div>
+        <div class="panel approve">✅ Dream summer school with meme hall</div>
+      </div>
+      <div class="meme-template">
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/26BRuo6sLetdllPAQ" allowfullscreen></iframe>
+        </div>
+      </div>
+    </article>
+
+    <!-- Expanding Brain -->
+    <article class="meme-card">
+      <div class="meme-label">Expanding Brain</div>
+      <div class="meme-template">
+        <div class="top-text">Studying for exams</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/l0MYt5jPR6QX5pnqM" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">Embedding meme GIFs in HTML</div>
+      </div>
+    </article>
+
+    <!-- Skibidi -->
+    <article class="meme-card">
+      <div class="meme-label">Skibidi Era</div>
+      <div class="meme-template">
+        <div class="top-text">POV: You opened this PR</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/8vFioN9YcQ2qY" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">Skibidi dop dop yes yes</div>
+      </div>
+    </article>
+
+    <!-- Sigma -->
+    <article class="meme-card">
+      <div class="meme-label">Sigma Grindset</div>
+      <div class="meme-template">
+        <div class="top-text">Sleep is for the weak</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/3o7abKhOpu0NwenH3O" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">Wake up. Meme. Repeat.</div>
+      </div>
+    </article>
+
+    <!-- Another Tung Tung -->
+    <article class="meme-card">
+      <div class="meme-label">Tung Tung Encore</div>
+      <div class="meme-template">
+        <div class="top-text">Me explaining why this PR should merge</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/8Vxl7m3qJ0CWkFOUOw" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">The council has spoken 🥁</div>
+      </div>
+    </article>
+
+    <!-- Distracted -->
+    <article class="meme-card">
+      <div class="meme-label">Distracted Meme Template</div>
+      <div class="meme-template">
+        <div class="top-text">My productivity</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/3o7TKSjRrfIPjeiVyM" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">This meme page</div>
+      </div>
+    </article>
+
+    <!-- Ohio -->
+    <article class="meme-card">
+      <div class="meme-label">Only In Ohio</div>
+      <div class="meme-template">
+        <div class="top-text">Normal backyard</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/3o7aCTPPm4OHfRLSH6" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">Ohio final boss backyard</div>
+      </div>
+    </article>
+
+    <!-- Rizz -->
+    <article class="meme-card">
+      <div class="meme-label">Certified Rizz</div>
+      <div class="meme-template">
+        <div class="top-text">When your PR has meme screenshots</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/l0HlBO7eyXk5eqIrC" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">Unmatched rizz detected</div>
+      </div>
+    </article>
+
+    <!-- Brain Rot Finale -->
+    <article class="meme-card featured">
+      <div class="meme-label">🧠 Italian Brainrot Final Boss</div>
+      <div class="meme-template">
+        <div class="top-text">Tralalero Tralala vs Tung Tung Tung Sahur</div>
+        <div class="gif-wrap">
+          <iframe src="https://giphy.com/embed/OVwHlQbBR6vrR2b3PE" allowfullscreen></iframe>
+        </div>
+        <div class="bottom-text">Dream Summer School backyard arc complete</div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built with 💀 and excessive GIPHY embeds</p>
+    <p>Dream Summer School — Backyard Meme Hall © 2026</p>
+  </footer>
+
+</body>
+</html>
