@@ -18,7 +18,7 @@ A few conventions to keep the map readable:
 
 - Start each entry with an emoji, then the thing itself: `🌱 Hydroponic farm`.
 - Keep it to one idea per pull request so it is easy to review.
-- Put images in [`images/`](images/) and link them relatively: `![Simba the lion](images/simba.png)`.
+- Put images in [`images/`](images/) and link them relatively: `![Simba the lion](images/simba.jpg)`. Save photos as `.jpg` and keep them under ~300 KB — a phone photo straight off the camera is many times larger than the page can display, and everyone who clones the repo downloads it.
 - If you add a new room, link it from the paragraph above so nobody gets lost.
 
 ## Instructions
